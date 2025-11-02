@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Arithmetic & Dialogue Boxes</title>
+</head>
+<body>
+  <h2>JavaScript Programs: Arithmetic Operations & Dialogue Boxes</h2>
+
+  <button onclick="arithmeticOperations()">Perform Arithmetic Operations</button>
+  <button onclick="dialogueBoxes()">Show Dialogue Boxes</button>
+
+  <hr>
+  <h3>Results:</h3>
+  <div id="output"></div>
+
+  <script>
+    // ---------------------------
+    // A. Arithmetic Operations
+    // ---------------------------
+    function arithmeticOperations() {
+      let num1 = parseFloat(prompt("Enter the first number:"));
+      let num2 = parseFloat(prompt("Enter the second number:"));
+
+      if (isNaN(num1) || isNaN(num2)) {
+        alert("Please enter valid numbers!");
+        return;
+      }
+
+      let sum = num1 + num2;
+      let difference = num1 - num2;
+      let product = num1 * num2;
+      let quotient = num1 / num2;
+      let modulus = num1 % num2;
+
+      let result = `
+        <b>Arithmetic Operations:</b><br>
+        Addition: ${sum}<br>
+        Subtraction: ${difference}<br>
+        Multiplication: ${product}<br>
+        Division: ${quotient}<br>
+        Modulus: ${modulus}<br><br>
+      `;
+      document.getElementById("output").innerHTML = result;
+    }
+
+    // ---------------------------
+    // B. Dialogue Boxes
+    // ---------------------------
+    function dialogueBoxes() {
+      alert("Welcome to the Dialogue Box Example!");
+
+      let name = prompt("What is your name?");
+      if (!name) {
+        alert("You didn’t enter a name!");
+        return;
+      }
+
+      let confirmMessage = confirm("Do you want to see a greeting message?");
+
+      if (confirmMessage) {
+        alert("Hello, " + name + "! Have a great day!");
+      } else {
+        alert("Okay, maybe next time!");
+      }
+
+      document.getElementById("output").innerHTML = 
+        `<b>Dialogue Box Result:</b><br>You interacted with Alert, Prompt, and Confirm boxes.`;
+    }
+  </script>
+</body>
+</html>
